@@ -66,4 +66,4 @@ After every upload, read the radio back and compare its raw SHA-256 with the sel
 
 ## Expanded vault documentation
 
-The maintained operating guide is `/home/onnwee/Documents/ars-malefica/003 Resources/Systems/TD-H3 Plus Programming and ODmaster Guide.md`. The complete channel table, scan memberships, source register, and verified hashes are in `/home/onnwee/Documents/ars-malefica/003 Resources/Reference/TD-H3 Plus 60515 Channel and Profile Reference.md`. Both were reconciled against these artifacts on 2026-09-20.
+The maintained operating guide is in the private operations notes at `003 Resources/Systems/TD-H3 Plus Programming and ODmaster Guide.md`. The complete channel table, scan memberships, source register, and verified hashes are in the same notes at `003 Resources/Reference/TD-H3 Plus 60515 Channel and Profile Reference.md`. Both were reconciled against these artifacts on 2026-09-20.

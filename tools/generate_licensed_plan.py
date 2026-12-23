@@ -13,7 +13,7 @@ OUTPUT = Path(__file__).resolve().parent.parent / "channel-plan-60515-licensed-r
 SOURCES = {
     "local_note": {
         "title": "Chicagoland Amateur Radio Repeater Table",
-        "url": "/home/onnwee/Documents/ars-malefica/003 Resources/Reference/Chicagoland Amateur Radio Repeater Table.md",
+        "url": "private operations notes: 003 Resources/Reference/Chicagoland Amateur Radio Repeater Table.md",
         "note": "2026-08-05 discovery snapshot; current entries cross-checked where practical."
     },
     "ilra": {

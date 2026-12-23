@@ -1,5 +1,8 @@
 #!/usr/bin/python
-"""Read a radio on Soyuz using the existing local CHIRP driver over SSH."""
+"""Read a radio on a remote Mac using the existing local CHIRP driver over SSH.
+
+Set H3PLUS_SSH_HOST to the SSH host that has the radio attached.
+"""
 import hashlib
 import json
 import os
@@ -56,7 +59,7 @@ class ReadOnlyPipe:
     def __init__(self):
         self.proc = subprocess.Popen(
             ['ssh', '-T', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5',
-             'soyuz', 'python3 -u -c ' + shlex.quote(REMOTE)],
+             os.environ['H3PLUS_SSH_HOST'], 'python3 -u -c ' + shlex.quote(REMOTE)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, bufsize=0)
         ready, _, _ = select.select([self.proc.stderr], [], [], 15)
@@ -106,7 +109,7 @@ class ReadOnlyPipe:
 def main():
     root = Path(__file__).resolve().parent.parent
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    out = root / 'backups' / ('soyuz-programmed-radio-' + stamp)
+    out = root / 'backups' / ('remote-programmed-radio-' + stamp)
     out.mkdir(mode=0o700, parents=True)
     driver = root / 'tools/vendor/tdh8_issue12216_attachment15686_beta08172605.py'
     module = load_test_driver(driver)
@@ -124,7 +127,7 @@ def main():
         radio.save_mmap(str(out / 'radio.img'))
         memories = [radio.get_memory(n) for n in range(1, 200)]
         active = [m for m in memories if not m.empty]
-        result = dict(status='pass', model=detected.MODEL, host='soyuz',
+        result = dict(status='pass', model=detected.MODEL, host=os.environ['H3PLUS_SSH_HOST'],
                       port='/dev/cu.usbserial-120', operation='configuration download only',
                       raw_bytes=len(raw), raw_sha256=hashlib.sha256(raw).hexdigest(),
                       image_sha256=hashlib.sha256((out/'radio.img').read_bytes()).hexdigest(),
